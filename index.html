@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ededed">
+  <meta name="description" content="Surface Interio by Ganesh Group — tiles, granite, sanitaryware and bathroom fittings in Akola.">
+  <title>Surface Interio | By Ganesh Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f7f4ef;--ink:#25231f;--muted:#777168;--copper:#a66d50;--line:#ded8cf;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.topline{height:5px;background:var(--copper)}
+    header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1240px;margin:auto;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .brandmark{font-family:'Bodoni Moda',serif;font-size:clamp(23px,3vw,32px);letter-spacing:2px;line-height:1}.brandmark small{display:block;font:600 9px 'Manrope',sans-serif;letter-spacing:3.3px;text-align:center;margin-top:7px;color:var(--copper)}
+    .navlinks{display:flex;gap:27px;align-items:center;font:700 11px 'Manrope',sans-serif;letter-spacing:1.3px;text-transform:uppercase}.navlinks a:hover{color:var(--copper)}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:white;padding:13px 20px;font:700 11px 'Manrope',sans-serif;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--ink);transition:.25s}.nav-cta:hover,.button:hover{background:var(--copper);border-color:var(--copper)}
+    .menu{display:none;background:none;border:0;font-size:25px}
+    .hero{max-width:1240px;margin:auto;padding:65px 5% 75px;display:grid;grid-template-columns:1fr 1.05fr;gap:6%;align-items:center;min-height:610px}
+    .eyebrow{font:800 10px 'Manrope',sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--copper)}
+    h1,h2,h3{font-family:'Manrope',sans-serif}h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-3.5px;font-weight:500;margin:22px 0}h1 em{font-family:'Bodoni Moda',serif;font-weight:500;color:var(--copper)}
+    .hero p{max-width:470px;color:var(--muted);line-height:1.9;font-size:15px;margin:0 0 28px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.button.light{background:transparent;color:var(--ink);border-color:var(--line)}.button.light:hover{color:#fff;border-color:var(--copper)}
+    .hero-image{height:470px;position:relative;background:#d9d0c5;overflow:hidden}.hero-image img{width:100%;height:100%;object-fit:cover;display:block}.image-note{position:absolute;bottom:20px;left:20px;background:var(--paper);padding:14px 18px;font:700 10px 'Manrope',sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+    .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 5%;display:flex;justify-content:center;gap:clamp(25px,6vw,90px);flex-wrap:wrap;color:var(--muted);font:700 10px 'Manrope',sans-serif;letter-spacing:2px;text-transform:uppercase}
+    section{padding:95px 5%}.wrap{max-width:1240px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}.section-head h2{font-size:clamp(30px,4vw,48px);font-weight:500;letter-spacing:-1.8px;margin:12px 0 0}.section-head p{max-width:390px;color:var(--muted);line-height:1.8;font-size:14px;margin:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}.about-art{height:390px;overflow:hidden}.about-art img{width:100%;height:100%;object-fit:cover}.about-copy h2{font-size:clamp(34px,4vw,50px);font-weight:500;line-height:1.15;letter-spacing:-2px;margin:15px 0}.about-copy p{color:var(--muted);line-height:1.95;font-size:14px}
+    .brands{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.brand{padding:35px 12px;text-align:center;font:800 clamp(17px,2.5vw,25px) 'Manrope',sans-serif;letter-spacing:1px;border-right:1px solid var(--line)}.brand:last-child{border:0}.brand small{display:block;font:500 9px 'DM Sans',sans-serif;letter-spacing:1px;color:var(--muted);margin-top:9px}
+    .tile-tool{display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;align-items:start}.tile-controls,.tile-result{background:var(--white);border:1px solid var(--line);padding:26px}.tile-controls h3,.tile-result h3{font-size:20px;font-weight:600;margin:0 0 20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;font:700 10px 'Manrope',sans-serif;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);background:#fff;font:500 14px 'DM Sans',sans-serif;color:var(--ink)}.tile-options{display:grid;gap:10px;margin-top:22px}.tile-option{display:flex;align-items:center;gap:13px;width:100%;padding:12px;text-align:left;background:#fff;border:1px solid var(--line);cursor:pointer;color:var(--ink)}.tile-option[aria-pressed="true"]{border:2px solid var(--copper);padding:11px}.tile-swatch{width:48px;height:48px;flex:0 0 48px;border:1px solid rgba(37,35,31,.15)}.tile-swatch.ivory{background-color:#d6c9b8;background-image:repeating-linear-gradient(0deg,transparent 0 47px,rgba(80,67,53,.28) 47px 49px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(80,67,53,.28) 47px 49px),linear-gradient(135deg,#e7dfd3,#c7b9a5)}.tile-swatch.slate{background-color:#62615d;background-image:repeating-linear-gradient(0deg,transparent 0 47px,rgba(240,237,230,.38) 47px 49px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(240,237,230,.38) 47px 49px),linear-gradient(135deg,#777671,#484743)}.tile-option b{display:block;font-size:13px}.tile-option small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.result-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.result-meta div{padding:13px;background:var(--paper)}.result-meta span{display:block;color:var(--muted);font:700 9px 'Manrope',sans-serif;letter-spacing:.8px;text-transform:uppercase}.result-meta b{display:block;margin-top:6px;font-size:14px}.tile-disclaimer{margin:14px 0 0;color:var(--muted);font-size:11px;line-height:1.7}.tile-error{min-height:20px;color:#9c3d32;font-size:12px;margin:12px 0 0}
+    .tile-swatch.slate{background-color:#62615d;background-image:radial-gradient(rgba(240,237,230,.38) .8px,transparent 1px),radial-gradient(rgba(20,21,20,.32) .8px,transparent 1px),linear-gradient(135deg,#777671,#484743);background-size:6px 6px,9px 9px,100% 100%}.tile-swatch.marble{background-color:#e4dacb;background-image:linear-gradient(132deg,transparent 36%,rgba(130,105,77,.35) 38%,transparent 40%),linear-gradient(42deg,transparent 62%,rgba(160,139,112,.3) 64%,transparent 67%),linear-gradient(145deg,#eee7dc,#cfc1ad)}.tile-swatch.terrazzo{background-color:#e2d9cb;background-image:radial-gradient(ellipse at 18% 22%,#8d7967 0 3px,transparent 4px),radial-gradient(ellipse at 72% 27%,#b07b61 0 4px,transparent 5px),radial-gradient(ellipse at 42% 72%,#777c78 0 3px,transparent 4px),radial-gradient(ellipse at 82% 78%,#c2a277 0 4px,transparent 5px),linear-gradient(135deg,#eee8df,#d1c6b7)}.tile-swatch.wood{background-color:#a47a57;background-image:repeating-linear-gradient(90deg,transparent 0 12px,rgba(76,46,26,.28) 13px 15px),repeating-linear-gradient(0deg,transparent 0 23px,rgba(245,224,193,.28) 24px 25px),linear-gradient(135deg,#c59b6d,#875b3d)}
+    .furniture-heading{margin:24px 0 10px;color:var(--muted);font:700 10px 'Manrope',sans-serif;letter-spacing:1px;text-transform:uppercase}.furniture-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.furniture-option{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;background:var(--paper);border:1px solid var(--line);font-size:12px;cursor:pointer}.furniture-option input{accent-color:var(--copper)}.room-3d-shell{height:clamp(280px,42vw,450px);position:relative;background:#e8e4dc;overflow:hidden}.room-3d-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.room-3d-canvas:active{cursor:grabbing}.room-3d-status{position:absolute;left:12px;right:12px;bottom:10px;margin:0;padding:7px 10px;background:rgba(247,244,239,.9);color:var(--muted);font-size:11px;line-height:1.5;pointer-events:none}.room-3d-hint{margin:9px 0 0;color:var(--muted);font-size:11px}
+    .granite{background:#282722;color:white}.granite .eyebrow{color:#d5a184}.granite p{color:#c7c1b8;max-width:560px;line-height:1.9}.granite .button{background:var(--copper);border-color:var(--copper)}
+    .jaquar-section{background:linear-gradient(115deg,rgba(20,20,20,.91),rgba(30,30,30,.76)),url("./assets/backgrounds/kitchen-stone.jpg") center/cover;color:#fff}.jaquar-section .eyebrow{color:#ddd}.jaquar-section h2{font-size:clamp(32px,4.5vw,54px);font-weight:500;letter-spacing:-1.8px;margin:12px 0 16px}.jaquar-section p{max-width:720px;color:#e0e0e0;line-height:1.9;font-size:14px}.jaquar-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.jaquar-section .button{background:#f4f4f4;color:#171717;border-color:#f4f4f4}.jaquar-section .button:hover{background:#ccc;border-color:#ccc}.jaquar-section .button.light{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.jaquar-section .button.light:hover{background:var(--copper);border-color:var(--copper)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}.contact-grid h2{font-size:clamp(34px,4vw,50px);font-weight:500;letter-spacing:-2px;margin:12px 0 20px}.contact-details{display:grid;gap:18px}.detail{border-bottom:1px solid var(--line);padding-bottom:16px}.detail b{display:block;font:800 10px 'Manrope',sans-serif;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}.detail span{color:var(--muted);font-size:14px;line-height:1.7}
+    footer{background:#25231f;color:#eee9e1;padding:35px 5%}.footer-inner{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.footer-name{font:500 24px 'Bodoni Moda',serif;letter-spacing:2px}.footer-inner p{color:#aaa49a;font-size:11px}
+      @media(max-width:850px){.navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:22px 6%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{grid-template-columns:1fr;padding-top:48px;gap:35px}.hero-image{height:380px}.about-grid,.contact-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:15px}.brands{grid-template-columns:repeat(2,1fr)}.brand:nth-child(2){border-right:0}.brand:nth-child(-n+2){border-bottom:1px solid var(--line)}.tile-tool{grid-template-columns:1fr}}
+      @media(max-width:480px){section{padding:68px 6%}.nav{padding:15px 6%}.hero{padding:42px 6% 55px}.hero-image{height:300px}.strip{gap:18px;font-size:9px}.about-art{height:280px}.tile-controls,.tile-result{padding:18px}.form-grid{grid-template-columns:1fr}.result-meta{grid-template-columns:1fr}.room-canvas{min-height:220px}}
+    :root{--paper:#ededed;--ink:#1f1f1f;--muted:#5d5d5d;--copper:#555;--line:#c9c9c9;--white:#fafafa}
+    header{background:rgba(247,247,247,.92)}
+    .hero-image{background:#d0d0d0}
+    .field input,.field select,.tile-option{background:#fafafa}
+    .room-3d-shell{background:#d8d8d8}
+    .room-3d-status{background:rgba(247,247,247,.94)}
+    .granite{background-color:#292929;background-image:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url("./assets/backgrounds/kitchen-stone.jpg");background-position:center,center;background-size:cover,cover}
+    .granite .eyebrow{color:#e4e4e4}
+    .granite p{color:#d2d2d2}
+    footer{background:#1f1f1f}
+    .footer-inner p{color:#c2c2c2}
+    body{background-color:#929292;background-image:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),url("./assets/backgrounds/marble-tile-5.jpg");background-position:center,center;background-size:cover,cover;background-attachment:fixed,fixed}
+    #about{background-color:#999;background-image:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.42)),url("./assets/backgrounds/tile-gallery-6.jpg");background-position:center,center;background-size:cover,cover}
+    #tile-preview{background-color:#999;background-image:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.42)),url("./assets/backgrounds/kitchen-stone.jpg");background-position:center,center;background-size:cover,cover}
+    @media(max-width:850px){body{background-attachment:scroll,scroll}}
+    :root{--ink:#111;--muted:#363636;--copper:#3f3f3f}
+    .hero>div:first-child,.about-copy,.section-head>div,.section-head>p,.contact-grid>div:first-child{background:rgba(255,255,255,.78);padding:18px}
+    .tile-choice-group{margin-top:20px}.tile-choice-group h4{margin:0 0 9px;color:var(--ink);font:800 11px 'Manrope',sans-serif;letter-spacing:1px;text-transform:uppercase}
+    .tile-choice-group .tile-options{margin-top:0}
+    .tile-heading-actions{display:grid;justify-items:end;gap:12px}.tile-heading-actions p{max-width:390px;color:var(--muted);line-height:1.8;font-size:14px;margin:0;text-align:right}
+    .tile-selection{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);background:#fafafa}
+    .tile-selection img{width:62px;height:54px;object-fit:cover;background:#eee;border:1px solid var(--line)}
+    .tile-selection-details b,.tile-selection-details small{display:block}.tile-selection-details b{font-size:13px}.tile-selection-details small{margin-top:4px;color:var(--muted);font-size:11px}
+    .tile-picker-trigger{padding:10px 12px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:700 10px 'Manrope',sans-serif;letter-spacing:.5px;text-transform:uppercase;cursor:pointer}.tile-picker-trigger:hover{background:var(--copper);border-color:var(--copper)}
+    .tile-gallery{width:min(1100px,calc(100vw - 28px));max-width:none;max-height:90vh;padding:0;border:1px solid var(--line);background:#f7f7f7;color:var(--ink)}
+    .tile-gallery::backdrop{background:rgba(0,0,0,.72)}
+    .tile-gallery-inner{display:flex;max-height:90vh;flex-direction:column}
+    .tile-gallery-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 22px;background:#f7f7f7;border-bottom:1px solid var(--line)}
+    .tile-gallery-header h2{margin:0;font-size:21px;font-weight:600}.tile-gallery-header p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+    .tile-gallery-close{flex:0 0 auto;width:40px;height:40px;border:1px solid var(--line);background:#fff;font-size:24px;cursor:pointer}.tile-gallery-close:hover{background:#e8e8e8}
+    .tile-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;padding:20px;overflow:auto}
+    .tile-gallery-card{position:relative;min-width:0;padding:10px;border:1px solid var(--line);background:#fff}
+    .tile-gallery-image-wrap{position:relative;height:150px;overflow:visible;background:#f1f1f1}
+    .tile-gallery-card img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;transition:transform .2s ease,box-shadow .2s ease;background:#f1f1f1}
+    .tile-gallery-card:hover img,.tile-gallery-card:focus-within img{z-index:4;transform:scale(1.28);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+    .tile-gallery-card h3{margin:12px 0 9px;font-size:14px;font-weight:600}
+    .tile-gallery-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .tile-gallery-actions button{flex:1 1 92px;min-height:36px;padding:7px 8px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:700 9px 'Manrope',sans-serif;letter-spacing:.3px;text-transform:uppercase;cursor:pointer}
+    .tile-gallery-actions button:hover,.tile-gallery-actions button:focus-visible{background:var(--copper);border-color:var(--copper);outline:2px solid var(--copper);outline-offset:2px}
+    .tile-image-preview{width:min(94vw,1100px);max-width:none;max-height:94vh;padding:0;border:1px solid var(--line);background:#f7f7f7;color:var(--ink)}
+    .tile-image-preview::backdrop{background:rgba(0,0,0,.82)}
+    .tile-image-preview-inner{display:flex;max-height:94vh;flex-direction:column}
+    .tile-image-preview-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+    .tile-image-preview-header h2{margin:0;font-size:17px;font-weight:600}
+    .tile-image-preview img{display:block;width:100%;height:min(82vh,800px);object-fit:contain;background:#ededed}
+    .room-3d-shell{height:clamp(340px,42vw,500px)}
+    .room-3d-fallback{position:absolute;inset:0;overflow:hidden;background:#e8e4dc}
+    .room-fallback-surface{position:absolute;border:2px solid rgba(255,255,255,.68);background-repeat:repeat;background-position:center;background-size:38% 42%;box-shadow:0 10px 24px rgba(0,0,0,.14)}
+    .room-fallback-back{z-index:2;left:27%;top:5%;width:66%;height:65%;clip-path:polygon(0 0,100% 0,100% 80%,0 100%)}
+    .room-fallback-side{z-index:3;left:8%;top:12%;width:36%;height:66%;clip-path:polygon(0 18%,100% 0,100% 100%,0 80%);filter:brightness(.84)}
+    .room-fallback-floor{z-index:1;left:12%;top:56%;width:77%;height:40%;clip-path:polygon(0 0,100% 0,100% 60%,55% 100%,0 62%);background-size:28% 42%}
+    @media(max-width:560px){.tile-heading-actions{justify-items:start;margin-top:16px}.tile-heading-actions p{text-align:left}.tile-selection{grid-template-columns:54px minmax(0,1fr)}.tile-selection img{width:54px;height:48px}.tile-picker-trigger{grid-column:1/-1;width:100%}.tile-gallery-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:12px}.tile-gallery-image-wrap{height:125px}.tile-gallery-header{padding:14px}.tile-gallery-header h2{font-size:18px}}
+    .result-meta{grid-template-columns:repeat(2,1fr)}
+    .video-frame{background:#111;max-width:1000px;margin:auto;box-shadow:0 18px 48px rgba(0,0,0,.2)}
+    .video-frame video{display:block;width:100%;max-height:620px;background:#111}
+    .hero-media{min-width:0}
+    .hero-media .video-frame{height:auto}
+    .hero-media .video-frame video{aspect-ratio:16/9;max-height:none;object-fit:cover}
+    .video-frame{position:relative;overflow:hidden}
+    .video-controls{position:absolute;inset:auto 0 0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff;opacity:0;transform:translateY(5px);transition:opacity .2s,transform .2s;pointer-events:none}
+    .video-frame.controls-visible .video-controls,.video-frame:focus-within .video-controls{opacity:1;transform:translateY(0);pointer-events:auto}
+    .video-frame:not(.controls-visible):not(:focus-within){cursor:none}
+    .video-control-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .video-controls button,.video-controls select{min-height:38px;padding:7px 10px;border:0;border-radius:4px;background:rgba(35,35,35,.82);color:#fff;font:600 13px 'DM Sans',sans-serif;cursor:pointer}
+    .video-controls button:hover,.video-controls select:focus,.video-controls button:focus-visible{background:rgba(90,90,90,.95);outline:2px solid #fff;outline-offset:1px}
+    .video-controls .video-progress{display:block;width:100%;height:4px;margin:0 0 10px;accent-color:#e53935;cursor:pointer}
+    .video-controls .video-volume{width:76px;accent-color:#fff}
+    .video-time{font:12px 'DM Sans',sans-serif;white-space:nowrap}
+    .video-controls .video-speed-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .video-frame:fullscreen{width:100vw;height:100vh;max-width:none;display:flex;align-items:center;justify-content:center;background:#000}
+    .video-frame:fullscreen video{width:100%;height:100%;max-height:100vh;aspect-ratio:auto;object-fit:contain}
+    .video-status{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .location-map{display:grid;grid-template-columns:.7fr 1.3fr;gap:24px;align-items:center;margin-top:42px;padding:24px;background:rgba(255,255,255,.88);border:1px solid var(--line)}
+    .location-map h3{margin:0 0 12px;font-size:22px}.location-map p{color:var(--muted);font-size:14px;line-height:1.7}
+    .location-map iframe{display:block;width:100%;height:330px;border:0}
+    @media(max-width:850px){.hero>div:first-child,.about-copy,.section-head>div,.section-head>p,.contact-grid>div:first-child{padding:14px}.location-map{grid-template-columns:1fr}.hero-media{grid-row:1}.hero>div:first-child{grid-row:2}}
+    @media(max-width:480px){.video-controls{gap:7px;padding:10px}.video-controls button,.video-controls select{padding:7px 9px;font-size:12px}.result-meta{grid-template-columns:1fr 1fr}.location-map{padding:16px}.location-map iframe{height:270px}}
+  </style>
+</head>
+<body>
+<div class="topline"></div>
+<header><nav class="nav">
+  <a class="brandmark" href="#home">SURFACE INTERIO<small>BY GANESH GROUP</small></a>
+  <button class="menu" aria-label="Open menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+  <div class="navlinks">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#showroom-video">Showroom</a><a href="#tile-preview">Tile Preview</a><a href="#brands">Brands</a><a href="#contact">Contact</a>
+  </div>
+  <a class="nav-cta" href="https://wa.me/919890156569" target="_blank" rel="noopener">Enquire Now ↗</a>
+</nav></header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">Materials that shape spaces</div>
+    <h1>Spaces begin<br>with the right <em>surface.</em></h1>
+    <p>Thoughtfully selected tiles, granite, sanitaryware and bathroom fittings to bring character, comfort and functionality to every space.</p>
+    <div class="hero-actions"><a class="button" href="#tile-preview">Explore Tiles</a><a class="button light" href="https://wa.me/919890156569" target="_blank" rel="noopener">Talk to our team</a></div>
+  </div>
+  <div class="hero-media" id="showroom-video">
+    <div class="video-frame">
+      <video id="showroom-video-player" autoplay muted loop playsinline preload="metadata" poster="./assets/videos/showroom-poster.jpg" aria-label="Surface Interio showroom video">
+        <source src="./assets/videos/showroom.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
+      <div class="video-controls" aria-label="Video controls">
+        <input id="video-seek" class="video-progress" type="range" min="0" max="0" value="0" step="0.1" aria-label="Seek video" disabled>
+        <div class="video-control-row">
+          <button id="video-play" type="button" aria-label="Pause video" title="Pause">❚❚</button>
+          <button id="video-back" type="button" aria-label="Go back 5 seconds" title="Back 5 seconds">−5</button>
+          <button id="video-forward" type="button" aria-label="Go forward 5 seconds" title="Forward 5 seconds">+5</button>
+          <button id="video-mute" type="button" aria-label="Unmute video" title="Unmute">Unmute</button>
+          <input id="video-volume" class="video-volume" type="range" min="0" max="1" value="1" step="0.05" aria-label="Volume">
+          <span class="video-time"><span id="video-current-time">0:00</span> / <span id="video-duration">0:00</span></span>
+          <label class="video-speed-label" for="video-speed">Playback speed</label>
+          <select id="video-speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+          <button id="video-fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen">⛶</button>
+        </div>
+      </div>
+    </div>
+    <p class="video-status" id="video-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<div class="strip"><span>Tiles</span><span>Granite</span><span>Sanitaryware</span><span>Bathroom Fittings</span><span>Akola, Maharashtra</span></div>
+
+<section id="about"><div class="wrap about-grid">
+  <div class="about-art"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85" alt="Elegant modern living space"></div>
+  <div class="about-copy"><div class="eyebrow">A little about us</div><h2>Where design meets material.</h2>
+    <p>At Surface Interio, we believe every beautiful space begins with the right choice of materials. We bring together tiles, granite, sanitaryware and bathroom fittings that complement different styles, spaces and lifestyles.</p>
+    <p>From considered surfaces to everyday essentials, discover materials that make your space feel like yours.</p>
+    <a class="button light" href="#location">Visit our showroom</a>
+  </div>
+</div></section>
+
+<section id="tile-preview"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Plan your room</div><h2>Preview tiles in your space.</h2></div><div class="tile-heading-actions"><p>Enter your room dimensions, choose separate floor and wall tiles, and compare them in the 3D room. The floor estimate includes a 10% cutting allowance.</p><button class="button" type="button" id="view-tiles">View tiles</button></div></div>
+  <div class="tile-tool">
+    <div class="tile-controls">
+      <h3>Your room details</h3>
+      <div class="form-grid">
+        <div class="field"><label for="room-type">Room type</label><select id="room-type"><option value="Bathroom">Bathroom</option><option value="Bedroom">Bedroom</option><option value="Kitchen">Kitchen</option><option value="Living room">Living room</option></select></div>
+        <div class="field"><label for="room-unit">Measurement unit</label><select id="room-unit"><option value="m">Metres</option><option value="ft">Feet</option></select></div>
+        <div class="field"><label for="room-width">Width</label><input id="room-width" type="number" min="0.1" step="0.1" value="3" inputmode="decimal"></div>
+        <div class="field"><label for="room-length">Length</label><input id="room-length" type="number" min="0.1" step="0.1" value="4" inputmode="decimal"></div>
+      </div>
+      <div class="tile-choice-group"><h4>Floor tile</h4><div class="tile-selection"><img id="floor-tile-image" alt="Selected floor tile"><span class="tile-selection-details"><b id="floor-tile-name">Tile 01</b><small>Currently selected</small></span><button class="tile-picker-trigger" type="button" id="select-floor-tile">Select floor tile</button></div></div>
+      <div class="tile-choice-group"><h4>Wall tile</h4><div class="tile-selection"><img id="wall-tile-image" alt="Selected wall tile"><span class="tile-selection-details"><b id="wall-tile-name">Tile 02</b><small>Currently selected</small></span><button class="tile-picker-trigger" type="button" id="select-wall-tile">Select wall tile</button></div></div>
+      <p class="tile-error" id="tile-error" role="status" aria-live="polite"></p>
+    </div>
+    <div class="tile-result">
+      <h3 id="preview-title">Bathroom preview</h3>
+      <p class="furniture-heading">Add or remove room items</p>
+      <div class="furniture-options" id="furniture-options" aria-label="Room furniture"></div>
+      <div class="room-3d-shell">
+        <canvas class="room-3d-canvas" id="room-3d-canvas" aria-label="Interactive 3D room and tile preview" tabindex="0"></canvas>
+        <div class="room-3d-fallback" id="room-3d-fallback" aria-label="Angled tile room preview">
+          <div class="room-fallback-surface room-fallback-floor" id="room-fallback-floor"></div>
+          <div class="room-fallback-surface room-fallback-back" id="room-fallback-back"></div>
+          <div class="room-fallback-surface room-fallback-side" id="room-fallback-side"></div>
+        </div>
+        <p class="room-3d-status" id="room-3d-status" role="status" aria-live="polite">Loading the interactive 3D preview…</p>
+      </div>
+      <p class="room-3d-hint">Your selected floor and wall tiles appear in this 3D room. Drag to rotate · Scroll to zoom · Furniture and room proportions are illustrative.</p>
+      <div class="result-meta">
+        <div><span>Floor area</span><b id="room-area">12 m²</b></div>
+        <div><span>Floor tile estimate*</span><b id="tile-count">37 tiles</b></div>
+        <div><span>Floor tile</span><b id="selected-floor-tile">Ivory Marble</b></div>
+        <div><span>Wall tile</span><b id="selected-wall-tile">Graphite Slate</b></div>
+      </div>
+      <p class="tile-disclaimer">*Floor tile estimate uses an assumed 60 × 60 cm tile size and includes 10% extra for cuts and breakage; actual sizes may differ. Wall tile quantities are not included. Confirm final sizes, quantities and suitability with our showroom team. Room shell uses your dimensions; furniture sizes are approximate.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="jaquar-section" id="jaquar-products"><div class="wrap">
+  <div class="eyebrow">Jaquar products</div>
+  <h2>Explore the complete Jaquar range.</h2>
+  <p>Discover Jaquar's product range, designs and specifications on the official website. Contact our showroom for local availability and pricing, or to enquire about granite and bathroom fittings.</p>
+  <div class="jaquar-actions">
+    <a class="button" href="https://www.jaquar.com/" target="_blank" rel="noopener noreferrer">Explore Jaquar products ↗</a>
+    <a class="button light" href="https://wa.me/919890156569?text=Hello%20Surface%20Interio%2C%20I%20would%20like%20to%20enquire%20about%20granite%20and%20bathroom%20fittings." target="_blank" rel="noopener noreferrer">Enquire about granite &amp; bathroom fittings ↗</a>
+  </div>
+</div></section>
+
+<section id="brands"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Our brand partners</div><h2>Brands we work with.</h2></div><p>A considered selection of brands for surfaces, bathroom spaces and everyday functionality.</p></div>
+  <div class="brands">
+    <div class="brand">JAQUAR<small>Sanitaryware & fittings</small></div>
+    <div class="brand">ESSCO<small>Bathroom solutions</small></div>
+    <div class="brand">MOTTO<small>Tiles & surfaces</small></div>
+    <div class="brand">LEOPARD<small>Explore at our showroom</small></div>
+  </div>
+  <p style="color:var(--muted);font-size:12px;line-height:1.8;margin-top:20px">Looking for a specific model? Share the brand name or model number with us on WhatsApp and our team will help you with the details.</p>
+</div></section>
+
+<section class="granite"><div class="wrap">
+  <div class="eyebrow">Looking for the right stone?</div><h2 style="font:500 clamp(34px,5vw,58px) 'Manrope';letter-spacing:-2px;margin:14px 0">Let's find your granite.</h2>
+  <p>Tell us what you are looking for. Connect directly with our showroom team for granite options, details and quotations.</p>
+  <a class="button" href="https://wa.me/919890156569?text=Hello%20Surface%20Interio%2C%20I%20would%20like%20to%20enquire%20about%20granite." target="_blank" rel="noopener">Granite Enquiry on WhatsApp ↗</a>
+</div></section>
+
+<section id="contact"><div class="wrap contact-grid">
+  <div><div class="eyebrow">Visit Surface Interio</div><h2>Let's talk about your space.</h2><p style="color:var(--muted);line-height:1.9;font-size:14px">Have a project in mind or need help finding a product? Get in touch or visit our showroom in Akola.</p><a class="button" href="https://wa.me/919890156569" target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div>
+  <div class="contact-details">
+    <div class="detail"><b>Showroom</b><span>Surface Interio, Sandip Traders, New Radhakisan Plots, Akola, Maharashtra 444001</span></div>
+    <div class="detail"><b>Call / WhatsApp</b><span>+91 98901 56569</span></div>
+    <div class="detail"><b>Hours</b><span>Every day · 10:00 AM – 8:00 PM</span></div>
+    <div class="detail"><b>Instagram</b><span><a href="https://instagram.com/surface_interio_akola" target="_blank" rel="noopener">@surface_interio_akola ↗</a></span></div>
+  </div>
+</div></section>
+<section class="location-section" id="location"><div class="wrap">
+  <div class="location-map">
+    <div><div class="eyebrow">Find us in Akola</div><h3>Visit our showroom</h3><p>Surface Interio, Sandip Traders, New Radhakisan Plots, Akola, Maharashtra 444001</p><a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Surface%20Interio%2C%20Sandip%20Traders%2C%20New%20Radhakisan%20Plots%2C%20Akola%2C%20Maharashtra%20444001" target="_blank" rel="noopener">Get directions ↗</a></div>
+    <iframe title="Map showing the Surface Interio showroom in Akola" src="https://www.google.com/maps?q=Surface%20Interio%2C%20Sandip%20Traders%2C%20New%20Radhakisan%20Plots%2C%20Akola%2C%20Maharashtra%20444001&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div></section>
+</main>
+<footer><div class="footer-inner"><div><div class="footer-name">SURFACE INTERIO</div><p>BY GANESH GROUP · AKOLA</p></div><p>Design. Material. Living. © <span id="year"></span> Surface Interio.</p></div></footer>
+<dialog class="tile-gallery" id="tile-gallery" aria-labelledby="tile-gallery-title">
+  <div class="tile-gallery-inner">
+    <div class="tile-gallery-header">
+      <div><h2 id="tile-gallery-title">View tiles</h2><p id="tile-gallery-description">Browse the tile images and preview your choices in the room.</p></div>
+      <button class="tile-gallery-close" type="button" id="tile-gallery-close" aria-label="Close tile gallery">&times;</button>
+    </div>
+    <div class="tile-gallery-grid" id="tile-gallery-grid"></div>
+  </div>
+</dialog>
+<dialog class="tile-image-preview" id="tile-image-preview" aria-labelledby="tile-image-preview-title">
+  <div class="tile-image-preview-inner">
+    <div class="tile-image-preview-header">
+      <h2 id="tile-image-preview-title"></h2>
+      <button class="tile-gallery-close" type="button" id="tile-image-preview-close" aria-label="Close tile image preview">&times;</button>
+    </div>
+    <img id="tile-image-preview-image" alt="">
+  </div>
+</dialog>
+<script>
+  document.getElementById('year').textContent=new Date().getFullYear();
+  document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.navlinks').classList.remove('open')));
+
+  const showroomVideo=document.getElementById('showroom-video-player');
+  const videoPlayButton=document.getElementById('video-play');
+  const videoMuteButton=document.getElementById('video-mute');
+  const videoVolume=document.getElementById('video-volume');
+  const videoSeek=document.getElementById('video-seek');
+  const videoStatus=document.getElementById('video-status');
+  const videoFrame=document.querySelector('.video-frame');
+  const videoFullscreenButton=document.getElementById('video-fullscreen');
+  let controlsHideTimer=null;
+  const formatVideoTime=seconds=>{
+    if(!Number.isFinite(seconds))return '0:00';
+    const minutes=Math.floor(seconds/60);
+    const remainingSeconds=Math.floor(seconds%60).toString().padStart(2,'0');
+    return `${minutes}:${remainingSeconds}`;
+  };
+  function updateVideoControls(){
+    videoPlayButton.textContent=showroomVideo.paused?'▶':'❚❚';
+    videoPlayButton.setAttribute('aria-label',showroomVideo.paused?'Play video':'Pause video');
+    videoPlayButton.title=showroomVideo.paused?'Play':'Pause';
+    videoMuteButton.textContent=showroomVideo.muted?'Unmute':'Mute';
+    videoMuteButton.setAttribute('aria-label',showroomVideo.muted?'Unmute video':'Mute video');
+    videoMuteButton.title=showroomVideo.muted?'Unmute':'Mute';
+    videoVolume.value=showroomVideo.muted?'0':String(showroomVideo.volume);
+    const isFullscreen=document.fullscreenElement===videoFrame;
+    videoFullscreenButton.textContent='⛶';
+    videoFullscreenButton.setAttribute('aria-label',isFullscreen?'Exit fullscreen':'Enter fullscreen');
+    videoFullscreenButton.title=isFullscreen?'Exit fullscreen':'Fullscreen';
+    document.getElementById('video-current-time').textContent=formatVideoTime(showroomVideo.currentTime);
+    document.getElementById('video-duration').textContent=formatVideoTime(showroomVideo.duration);
+    if(Number.isFinite(showroomVideo.duration)){
+      videoSeek.max=String(showroomVideo.duration);
+      videoSeek.value=String(showroomVideo.currentTime);
+      videoSeek.disabled=false;
+    }
+  }
+  function revealVideoControls(autoHide=true){
+    videoFrame.classList.add('controls-visible');
+    window.clearTimeout(controlsHideTimer);
+    if(autoHide){
+      controlsHideTimer=window.setTimeout(()=>{
+        videoFrame.classList.remove('controls-visible');
+      },2200);
+    }
+  }
+  function hideVideoControls(){
+    window.clearTimeout(controlsHideTimer);
+    videoFrame.classList.remove('controls-visible');
+  }
+  videoFrame.addEventListener('pointerenter',()=>revealVideoControls());
+  videoFrame.addEventListener('pointermove',()=>revealVideoControls());
+  videoFrame.addEventListener('pointerdown',()=>revealVideoControls());
+  videoFrame.addEventListener('pointerleave',hideVideoControls);
+  videoFrame.addEventListener('focusin',()=>revealVideoControls(false));
+  videoFrame.addEventListener('focusout',()=>{
+    window.setTimeout(()=>{
+      if(!videoFrame.contains(document.activeElement)){
+        if(videoFrame.matches(':hover'))revealVideoControls();
+        else hideVideoControls();
+      }
+    },0);
+  });
+  videoPlayButton.addEventListener('click',()=>{
+    if(showroomVideo.paused){
+      showroomVideo.play().catch(error=>{
+        videoStatus.textContent='Video playback could not start. Try pressing Play again.';
+        console.error('Unable to play the showroom video.',error);
+      });
+    }else{
+      showroomVideo.pause();
+    }
+  });
+  document.getElementById('video-back').addEventListener('click',()=>{
+    if(Number.isFinite(showroomVideo.duration))showroomVideo.currentTime=Math.max(0,showroomVideo.currentTime-5);
+  });
+  document.getElementById('video-forward').addEventListener('click',()=>{
+    if(Number.isFinite(showroomVideo.duration))showroomVideo.currentTime=Math.min(showroomVideo.duration,showroomVideo.currentTime+5);
+  });
+  videoMuteButton.addEventListener('click',()=>{showroomVideo.muted=!showroomVideo.muted;});
+  videoVolume.addEventListener('input',()=>{
+    showroomVideo.volume=Number(videoVolume.value);
+    showroomVideo.muted=showroomVideo.volume===0;
+  });
+  document.getElementById('video-speed').addEventListener('change',event=>{
+    showroomVideo.playbackRate=Number(event.currentTarget.value);
+  });
+  videoFullscreenButton.addEventListener('click',async()=>{
+    try{
+      if(document.fullscreenElement){
+        await document.exitFullscreen();
+      }else{
+        await videoFrame.requestFullscreen();
+      }
+    }catch(error){
+      videoStatus.textContent='Fullscreen is unavailable in this browser.';
+      console.error('Unable to switch the showroom video to fullscreen.',error);
+    }
+  });
+  document.addEventListener('fullscreenchange',updateVideoControls);
+  videoSeek.addEventListener('input',()=>{showroomVideo.currentTime=Number(videoSeek.value);});
+  showroomVideo.addEventListener('loadedmetadata',updateVideoControls);
+  showroomVideo.addEventListener('timeupdate',updateVideoControls);
+  showroomVideo.addEventListener('play',()=>{
+    updateVideoControls();
+    videoStatus.textContent=showroomVideo.muted?'Playing muted.':'Playing with sound.';
+  });
+  showroomVideo.addEventListener('pause',()=>{
+    updateVideoControls();
+  });
+  showroomVideo.addEventListener('volumechange',()=>{
+    updateVideoControls();
+    videoStatus.textContent=showroomVideo.muted?'Playing muted.':'Playing with sound.';
+  });
+  showroomVideo.addEventListener('error',()=>{
+    videoStatus.textContent='The showroom video could not be loaded.';
+  });
+  showroomVideo.muted=true;
+  updateVideoControls();
+  showroomVideo.play().catch(error=>{
+    videoStatus.textContent='Autoplay was blocked. Press Play to start the video.';
+    console.info('Showroom video autoplay was blocked by the browser.',error);
+  });
+
+  const tileCatalog=Array.from({length:26},(_,index)=>{
+    const number=String(index+1).padStart(2,'0');
+    return {id:`tile-${number}`,name:`Tile ${number}`,image:`./assets/tiles/tile-${number}.png`,widthCm:60,lengthCm:60};
+  });
+  const tileGallery=document.getElementById('tile-gallery');
+  const tileGalleryGrid=document.getElementById('tile-gallery-grid');
+  const tileGalleryTitle=document.getElementById('tile-gallery-title');
+  const tileGalleryDescription=document.getElementById('tile-gallery-description');
+  const tileImagePreview=document.getElementById('tile-image-preview');
+  const tileImagePreviewTitle=document.getElementById('tile-image-preview-title');
+  const tileImagePreviewImage=document.getElementById('tile-image-preview-image');
+  const roomWidth=document.getElementById('room-width');
+  const roomLength=document.getElementById('room-length');
+  const roomUnit=document.getElementById('room-unit');
+  const roomType=document.getElementById('room-type');
+  const furnitureOptions=document.getElementById('furniture-options');
+  let selectedFloorTile=tileCatalog[0];
+  let selectedWallTile=tileCatalog[1];
+  let tileGalleryMode='view';
+  let tileGalleryKind='floor';
+  let roomScene=null;
+  let roomFallbackMode=true;
+  let selectedFurniture=[];
+
+  const furnitureByRoom={
+    Bathroom:[
+      {id:'vanity',name:'Vanity & basin'},
+      {id:'toilet',name:'Toilet'},
+      {id:'shower',name:'Shower'}
+    ],
+    Bedroom:[
+      {id:'bed',name:'Bed'},
+      {id:'wardrobe',name:'Wardrobe'},
+      {id:'bedside',name:'Bedside table'}
+    ],
+    Kitchen:[
+      {id:'dining-table',name:'Dining table'},
+      {id:'kitchen-island',name:'Kitchen island'},
+      {id:'cabinets',name:'Kitchen cabinets'}
+    ],
+    'Living room':[
+      {id:'sofa',name:'Sofa'},
+      {id:'coffee-table',name:'Coffee table'},
+      {id:'tv-console',name:'TV console'}
+    ]
+  };
+
+  function renderFurnitureOptions(){
+    const options=furnitureByRoom[roomType.value]||furnitureByRoom.Bathroom;
+    selectedFurniture=options.map(item=>item.id);
+    furnitureOptions.textContent='';
+    options.forEach(item=>{
+      const label=document.createElement('label');
+      label.className='furniture-option';
+      const checkbox=document.createElement('input');
+      checkbox.type='checkbox';
+      checkbox.value=item.id;
+      checkbox.checked=true;
+      checkbox.addEventListener('change',()=>{
+        selectedFurniture=Array.from(furnitureOptions.querySelectorAll('input:checked')).map(input=>input.value);
+        updateRoomScene();
+      });
+      label.append(checkbox,document.createTextNode(item.name));
+      furnitureOptions.append(label);
+    });
+  }
+
+  function renderSelectedTile(kind,tile){
+    document.getElementById(`${kind}-tile-image`).src=tile.image;
+    document.getElementById(`${kind}-tile-image`).alt=`${tile.name}, selected ${kind} tile`;
+    document.getElementById(`${kind}-tile-name`).textContent=tile.name;
+  }
+
+  function previewTile(tile,kind){
+    if(kind==='floor')selectedFloorTile=tile;
+    else selectedWallTile=tile;
+    renderSelectedTile(kind,tile);
+    updatePreview();
+    tileGallery.close();
+  }
+
+  function renderTileGallery(){
+    tileGalleryGrid.textContent='';
+    tileCatalog.forEach(tile=>{
+      const card=document.createElement('article');
+      card.className='tile-gallery-card';
+      const imageWrap=document.createElement('div');
+      imageWrap.className='tile-gallery-image-wrap';
+      const image=document.createElement('img');
+      image.src=tile.image;
+      image.alt=`${tile.name} tile`;
+      image.loading='lazy';
+      image.decoding='async';
+      image.addEventListener('error',()=>{
+        document.getElementById('tile-error').textContent=`Unable to load the image for ${tile.name}.`;
+        console.error(`Unable to load tile image: ${tile.image}`);
+      });
+      imageWrap.append(image);
+      const name=document.createElement('h3');
+      name.textContent=tile.name;
+      const actions=document.createElement('div');
+      actions.className='tile-gallery-actions';
+      if(tileGalleryMode==='picker'){
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=`Select for ${tileGalleryKind}`;
+        button.setAttribute('aria-label',`${button.textContent}: ${tile.name}`);
+        button.addEventListener('click',()=>previewTile(tile,tileGalleryKind));
+        actions.append(button);
+      }else{
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent='Preview';
+        button.setAttribute('aria-label',`View a larger image of ${tile.name}`);
+        button.addEventListener('click',()=>openTileImagePreview(tile));
+        actions.append(button);
+      }
+      card.append(imageWrap,name,actions);
+      tileGalleryGrid.append(card);
+    });
+  }
+
+  function openTileImagePreview(tile){
+    tileImagePreviewTitle.textContent=tile.name;
+    tileImagePreviewImage.src=tile.image;
+    tileImagePreviewImage.alt=`Large preview of ${tile.name}`;
+    tileImagePreview.showModal();
+  }
+
+  function openTileGallery(mode,kind){
+    tileGalleryMode=mode;
+    tileGalleryKind=kind||'floor';
+    tileGalleryTitle.textContent=mode==='picker'?`Select a ${tileGalleryKind} tile`:'View tiles';
+    tileGalleryDescription.textContent=mode==='picker'
+      ?`Choose an image to use as your ${tileGalleryKind} tile. Hover over an image to enlarge it.`
+      :'Browse all tile images. Select Preview to view an image larger.';
+    renderTileGallery();
+    tileGallery.showModal();
+  }
+
+  renderSelectedTile('floor',selectedFloorTile);
+  renderSelectedTile('wall',selectedWallTile);
+  document.getElementById('select-floor-tile').addEventListener('click',()=>openTileGallery('picker','floor'));
+  document.getElementById('select-wall-tile').addEventListener('click',()=>openTileGallery('picker','wall'));
+  document.getElementById('view-tiles').addEventListener('click',()=>openTileGallery('view'));
+  document.getElementById('tile-gallery-close').addEventListener('click',()=>tileGallery.close());
+  document.getElementById('tile-image-preview-close').addEventListener('click',()=>tileImagePreview.close());
+  tileGallery.addEventListener('click',event=>{
+    if(event.target===tileGallery)tileGallery.close();
+  });
+
+  function updateRoomFallback(){
+    document.getElementById('room-fallback-floor').style.backgroundImage=`url("${selectedFloorTile.image}")`;
+    document.getElementById('room-fallback-back').style.backgroundImage=`url("${selectedWallTile.image}")`;
+    document.getElementById('room-fallback-side').style.backgroundImage=`url("${selectedWallTile.image}")`;
+  }
+
+  function showRoomFallback(message){
+    if(roomScene)roomScene.renderer.setAnimationLoop(null);
+    roomScene=null;
+    roomFallbackMode=true;
+    document.getElementById('room-3d-fallback').hidden=false;
+    document.getElementById('room-3d-canvas').style.visibility='hidden';
+    document.querySelector('.room-3d-hint').textContent='3D graphics are unavailable in this browser; this angled preview still shows your selected tile images.';
+    document.getElementById('room-3d-status').textContent=message;
+    updateRoomFallback();
+  }
+
+  function hideRoomFallback(){
+    roomFallbackMode=false;
+    document.getElementById('room-3d-fallback').hidden=true;
+    document.getElementById('room-3d-canvas').style.visibility='';
+    document.querySelector('.room-3d-hint').textContent='Your selected floor and wall tiles appear in this 3D room. Drag to rotate · Scroll to zoom · Furniture and room proportions are illustrative.';
+  }
+
+  function updatePreview(){
+    const width=Number(roomWidth.value);
+    const length=Number(roomLength.value);
+    const error=document.getElementById('tile-error');
+    if(!Number.isFinite(width)||!Number.isFinite(length)||width<=0||length<=0){
+      error.textContent='Enter a width and length greater than zero to see the estimate.';
+      document.getElementById('room-area').textContent='—';
+      document.getElementById('tile-count').textContent='—';
+      document.getElementById('room-3d-status').textContent='Enter valid room dimensions to update the 3D room.';
+      return;
+    }
+
+    error.textContent='';
+    const unitFactor=roomUnit.value==='ft'?0.3048:1;
+    const widthMetres=width*unitFactor;
+    const lengthMetres=length*unitFactor;
+    const area=widthMetres*lengthMetres;
+    const tileArea=(selectedFloorTile.widthCm/100)*(selectedFloorTile.lengthCm/100);
+    const tileCount=Math.ceil((area/tileArea)*1.1-1e-9);
+    document.getElementById('preview-title').textContent=`${roomType.value} preview`;
+    document.getElementById('room-area').textContent=`${area.toFixed(2)} m²`;
+    document.getElementById('tile-count').textContent=`${tileCount} tiles`;
+    document.getElementById('selected-floor-tile').textContent=selectedFloorTile.name;
+    document.getElementById('selected-wall-tile').textContent=selectedWallTile.name;
+    updateRoomScene();
+  }
+
+  renderFurnitureOptions();
+  [roomWidth,roomLength,roomUnit].forEach(input=>input.addEventListener('input',updatePreview));
+  roomType.addEventListener('change',()=>{
+    renderFurnitureOptions();
+    updatePreview();
+  });
+  roomUnit.addEventListener('change',updatePreview);
+  updatePreview();
+
+  async function initializeRoomScene(){
+    const status=document.getElementById('room-3d-status');
+    const canvas=document.getElementById('room-3d-canvas');
+    try{
+      const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+      const scene=new THREE.Scene();
+      scene.background=new THREE.Color('#e8e4dc');
+      scene.add(new THREE.HemisphereLight('#fffaf1','#827565',2.1));
+      const keyLight=new THREE.DirectionalLight('#fff4df',2.4);
+      keyLight.position.set(4,8,5);
+      scene.add(keyLight);
+
+      const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+      renderer.outputColorSpace=THREE.SRGBColorSpace;
+      renderer.shadowMap.enabled=true;
+      renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+      const camera=new THREE.PerspectiveCamera(42,1,.1,100);
+      const cameraState={yaw:.75,pitch:.62,radius:8};
+      const roomGroup=new THREE.Group();
+      scene.add(roomGroup);
+      let dragging=false;
+      let previousPointer=null;
+
+      function setCamera(){
+        const horizontal=cameraState.radius*Math.cos(cameraState.pitch);
+        camera.position.set(
+          horizontal*Math.sin(cameraState.yaw),
+          cameraState.radius*Math.sin(cameraState.pitch),
+          horizontal*Math.cos(cameraState.yaw)
+        );
+        camera.lookAt(0,.35,0);
+      }
+
+      canvas.addEventListener('pointerdown',event=>{
+        dragging=true;
+        previousPointer={x:event.clientX,y:event.clientY};
+        canvas.setPointerCapture(event.pointerId);
+      });
+      canvas.addEventListener('pointermove',event=>{
+        if(!dragging||!previousPointer)return;
+        cameraState.yaw-=(event.clientX-previousPointer.x)*.008;
+        cameraState.pitch=Math.max(.12,Math.min(1.35,cameraState.pitch+(event.clientY-previousPointer.y)*.006));
+        previousPointer={x:event.clientX,y:event.clientY};
+        setCamera();
+      });
+      canvas.addEventListener('pointerup',()=>{dragging=false;previousPointer=null;});
+      canvas.addEventListener('pointercancel',()=>{dragging=false;previousPointer=null;});
+      canvas.addEventListener('wheel',event=>{
+        event.preventDefault();
+        cameraState.radius=Math.max(2.5,Math.min(30,cameraState.radius+event.deltaY*.008));
+        setCamera();
+      },{passive:false});
+
+      function resizeScene(){
+        const bounds=canvas.getBoundingClientRect();
+        if(!bounds.width||!bounds.height)return;
+        renderer.setSize(bounds.width,bounds.height,false);
+        camera.aspect=bounds.width/bounds.height;
+        camera.updateProjectionMatrix();
+      }
+
+      if('ResizeObserver' in window){
+        new ResizeObserver(resizeScene).observe(canvas);
+      }else{
+        window.addEventListener('resize',resizeScene);
+      }
+      resizeScene();
+      setCamera();
+      roomScene={THREE,scene,renderer,camera,cameraState,roomGroup,setCamera};
+      hideRoomFallback();
+      updateRoomScene();
+      renderer.setAnimationLoop(()=>renderer.render(scene,camera));
+      canvas.addEventListener('webglcontextlost',event=>{
+        event.preventDefault();
+        renderer.setAnimationLoop(null);
+        roomScene=null;
+        showRoomFallback('The 3D graphics context was lost. Showing an angled tile preview instead.');
+      });
+    }catch(error){
+      showRoomFallback('The interactive 3D preview could not start. Showing an angled tile preview instead.');
+      console.error('Unable to initialize the 3D room preview.',error);
+    }
+  }
+
+  function addBox(group,THREE,x,y,z,width,height,depth,color){
+    const mesh=new THREE.Mesh(
+      new THREE.BoxGeometry(width,height,depth),
+      new THREE.MeshStandardMaterial({color,roughness:.72})
+    );
+    mesh.position.set(x,y,z);
+    mesh.castShadow=true;
+    mesh.receiveShadow=true;
+    group.add(mesh);
+    return mesh;
+  }
+
+  function addCylinder(group,THREE,x,y,z,radiusTop,radiusBottom,height,color){
+    const mesh=new THREE.Mesh(
+      new THREE.CylinderGeometry(radiusTop,radiusBottom,height,20),
+      new THREE.MeshStandardMaterial({color,roughness:.45})
+    );
+    mesh.position.set(x,y,z);
+    mesh.castShadow=true;
+    group.add(mesh);
+    return mesh;
+  }
+
+  function makeFurniture(group,THREE,id,width,length){
+    const wood='#a57958';
+    const lightWood='#c19a75';
+    const fabric='#c1a58d';
+    if(id==='bed'){
+      const bedWidth=Math.min(1.8,width*.62),bedLength=Math.min(2.1,length*.56);
+      addBox(group,THREE,0,.17,.05,bedWidth,.3,bedLength,wood);
+      addBox(group,THREE,0,.38,.05,bedWidth*.96,.17,bedLength*.96,'#eee8df');
+      addBox(group,THREE,0,.68,-bedLength*.43,bedWidth,.85,.12,wood);
+      [-.26,.26].forEach(offset=>addBox(group,THREE,offset,.52,-bedLength*.28,.42,.12,.3,'#fffaf2'));
+      addBox(group,THREE,0,.53,bedLength*.13,bedWidth*.94,.12,bedLength*.52,'#d7c6b3');
+    }else if(id==='wardrobe'){
+      const w=Math.min(1.25,width*.46);
+      addBox(group,THREE,-width*.3,.95,-length*.37,w,1.9,.52,'#e5ded4');
+      addBox(group,THREE,-width*.3,.95,-length*.37,w+.03,1.94,.04,wood);
+      addBox(group,THREE,-width*.3,.95,-length*.37,.025,1.75,.55,wood);
+    }else if(id==='bedside'){
+      const x=Math.min(width*.38,width/2-.35);
+      addBox(group,THREE,x,.36,.25,.48,.68,.45,lightWood);
+      addBox(group,THREE,x,.72,.25,.52,.06,.49,wood);
+    }else if(id==='vanity'){
+      const w=Math.min(.95,width*.4);
+      addBox(group,THREE,-width*.3,.46,-length*.34,w,.9,.48,'#d5c6b5');
+      addBox(group,THREE,-width*.3,.96,-length*.34,w+.08,.1,.56,'#f8f6f1');
+      addCylinder(group,THREE,-width*.3,.72,-length*.34,.16,.2,.08,'#fff');
+    }else if(id==='toilet'){
+      const x=width*.27,z=-length*.29;
+      addBox(group,THREE,x,.42,z,.48,.16,.58,'#faf9f6');
+      addCylinder(group,THREE,x,.31,z+.03,.22,.24,.34,'#fff');
+      addBox(group,THREE,x,.7,z-.22,.38,.53,.16,'#fff');
+    }else if(id==='shower'){
+      const w=Math.min(.9,width*.38),d=Math.min(.9,length*.32),x=width*.3,z=length*.3;
+      addBox(group,THREE,x,.04,z,w,.08,d,'#b7d0cf');
+      addBox(group,THREE,x-w*.48,1.05,z,.035,2.1,d,'#d8e6e3');
+      addBox(group,THREE,x,.025,z-d*.48,w,.035,.035,'#c7dad8');
+    }else if(id==='dining-table'){
+      const w=Math.min(1.45,width*.5),d=Math.min(.9,length*.28),z=0;
+      addBox(group,THREE,0,.78,z,w,.12,d,lightWood);
+      [-1,1].forEach(side=>[-1,1].forEach(front=>addBox(group,THREE,side*w*.4,.38,z+front*d*.36,.09,.75,.09,wood)));
+      [-1,1].forEach(side=>{
+        const chairX=side*(w*.5+.32);
+        addBox(group,THREE,chairX,.43,z,.38,.1,.38,fabric);
+        addBox(group,THREE,chairX,.72,z-.17,.38,.62,.08,wood);
+      });
+    }else if(id==='kitchen-island'){
+      const w=Math.min(1.3,width*.44);
+      addBox(group,THREE,width*.18,.48,0,w,.96,.68,'#e4ddd3');
+      addBox(group,THREE,width*.18,.99,0,w+.08,.08,.76,'#f8f6f1');
+    }else if(id==='cabinets'){
+      const w=Math.min(width*.42,1.5);
+      addBox(group,THREE,-width*.3,.48,-length*.3,w,.96,.55,'#ded4c6');
+      addBox(group,THREE,-width*.3,1.02,-length*.3,w+.04,.08,.61,'#f5f2ec');
+      addBox(group,THREE,-width*.3,1.62,-length*.3,w,.65,.45,'#c6b49f');
+    }else if(id==='sofa'){
+      const w=Math.min(2,width*.64),z=-length*.27;
+      addBox(group,THREE,0,.43,z,w,.6,.78,fabric);
+      addBox(group,THREE,0,.76,z-.27,w,.65,.22,'#ac8f77');
+      [-1,1].forEach(side=>addBox(group,THREE,side*w*.48,.6,z,.18,.55,.78,'#ac8f77'));
+    }else if(id==='coffee-table'){
+      const w=Math.min(1.15,width*.38);
+      addBox(group,THREE,0,.43,length*.08,w,.12,.64,lightWood);
+      [-1,1].forEach(side=>[-1,1].forEach(front=>addBox(group,THREE,side*w*.4,.2,length*.08+front*.23,.06,.4,.06,wood)));
+    }else if(id==='tv-console'){
+      const w=Math.min(1.5,width*.5);
+      addBox(group,THREE,0,.32,-length*.4,w,.64,.42,wood);
+      addBox(group,THREE,0,1.05,-length*.4,w*.9,.76,.08,'#343638');
+    }
+  }
+
+  function makeTileTexture(THREE,tile,imageElement){
+    const texture=new THREE.Texture(imageElement);
+    texture.colorSpace=THREE.SRGBColorSpace;
+    texture.wrapS=THREE.RepeatWrapping;
+    texture.wrapT=THREE.RepeatWrapping;
+    const source=tile.image;
+    const handleLoad=()=>{
+      if(imageElement.getAttribute('src')===source)texture.needsUpdate=true;
+    };
+    const handleError=()=>{
+      if(imageElement.getAttribute('src')!==source)return;
+      const message=`Unable to load ${tile.name} tile image. Check that its image file is available.`;
+      showRoomFallback(message);
+      console.error(message,source);
+    };
+    if(imageElement.complete){
+      if(imageElement.naturalWidth>0)texture.needsUpdate=true;
+      else handleError();
+    }else{
+      imageElement.addEventListener('load',handleLoad,{once:true});
+      imageElement.addEventListener('error',handleError,{once:true});
+    }
+    return texture;
+  }
+
+  function updateRoomScene(){
+    if(!roomScene){
+      if(roomFallbackMode)updateRoomFallback();
+      return;
+    }
+    const {THREE,scene,roomGroup,cameraState,setCamera}=roomScene;
+    const width=Number(roomWidth.value)*(roomUnit.value==='ft'?.3048:1);
+    const length=Number(roomLength.value)*(roomUnit.value==='ft'?.3048:1);
+    if(!Number.isFinite(width)||!Number.isFinite(length)||width<=0||length<=0)return;
+
+    while(roomGroup.children.length){
+      const child=roomGroup.children[0];
+      roomGroup.remove(child);
+      child.traverse(object=>{
+        if(object.geometry)object.geometry.dispose();
+        if(object.material){
+          const materials=Array.isArray(object.material)?object.material:[object.material];
+          materials.forEach(material=>{
+            if(material.map)material.map.dispose();
+            material.dispose();
+          });
+        }
+      });
+    }
+
+    const floorTexture=makeTileTexture(THREE,selectedFloorTile,document.getElementById('floor-tile-image'));
+    if(roomFallbackMode)return;
+    floorTexture.repeat.set(width/(selectedFloorTile.widthCm/100),length/(selectedFloorTile.lengthCm/100));
+
+    const floor=new THREE.Mesh(
+      new THREE.PlaneGeometry(width,length),
+      new THREE.MeshStandardMaterial({map:floorTexture,roughness:.68})
+    );
+    floor.rotation.x=-Math.PI/2;
+    floor.receiveShadow=true;
+    roomGroup.add(floor);
+
+    const wallHeight=Math.min(2.7,Math.max(2.2,Math.min(width,length)*.8));
+    const wallMaterial=new THREE.MeshStandardMaterial({color:'#f4f0e9',roughness:.9});
+    const backWall=new THREE.Mesh(new THREE.BoxGeometry(width,wallHeight,.12),wallMaterial);
+    backWall.position.set(0,wallHeight/2,-length/2);
+    backWall.receiveShadow=true;
+    roomGroup.add(backWall);
+    const selectedWallImage=document.getElementById('wall-tile-image');
+    const wallTexture=makeTileTexture(THREE,selectedWallTile,selectedWallImage);
+    if(roomFallbackMode)return;
+    wallTexture.repeat.set(width/(selectedWallTile.widthCm/100),wallHeight/(selectedWallTile.lengthCm/100));
+    const tiledWall=new THREE.Mesh(
+      new THREE.PlaneGeometry(width,wallHeight),
+      new THREE.MeshStandardMaterial({map:wallTexture,roughness:.78,side:THREE.DoubleSide})
+    );
+    tiledWall.position.set(0,wallHeight/2,-length/2+.065);
+    roomGroup.add(tiledWall);
+    const sideWall=new THREE.Mesh(new THREE.BoxGeometry(.12,wallHeight,length),wallMaterial.clone());
+    sideWall.position.set(-width/2,wallHeight/2,0);
+    sideWall.receiveShadow=true;
+    roomGroup.add(sideWall);
+    const sideWallTexture=makeTileTexture(THREE,selectedWallTile,selectedWallImage);
+    if(roomFallbackMode)return;
+    sideWallTexture.repeat.set(length/(selectedWallTile.widthCm/100),wallHeight/(selectedWallTile.lengthCm/100));
+    const tiledSideWall=new THREE.Mesh(
+      new THREE.PlaneGeometry(length,wallHeight),
+      new THREE.MeshStandardMaterial({map:sideWallTexture,roughness:.78,side:THREE.DoubleSide})
+    );
+    tiledSideWall.position.set(-width/2+.065,wallHeight/2,0);
+    tiledSideWall.rotation.y=Math.PI/2;
+    roomGroup.add(tiledSideWall);
+
+    selectedFurniture.forEach(id=>makeFurniture(roomGroup,THREE,id,width,length));
+    cameraState.radius=Math.max(width,length)*1.65;
+    cameraState.radius=Math.max(cameraState.radius,4.7);
+    setCamera();
+    document.getElementById('room-3d-status').textContent=
+      `3D tile preview · ${roomType.value} · ${width.toFixed(1)} × ${length.toFixed(1)} m · Floor: ${selectedFloorTile.name} · Wall: ${selectedWallTile.name}`;
+  }
+
+  initializeRoomScene();
+</script>
+</body>
+</html>
